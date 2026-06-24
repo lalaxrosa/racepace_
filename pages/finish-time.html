@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>페이스 → 완주 기록 계산 - Racepace</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Custom list display for multi-result output */
+    .finish-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .finish-item {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: var(--transition);
+    }
+    .finish-item:hover {
+      border-color: var(--primary);
+    }
+    .finish-dist {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--subtext);
+      margin-bottom: 4px;
+    }
+    .finish-time-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-section">
+        <a href="../index.html" class="logo-link">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 10.2l-.3 3.5c-.1.7.4 1.3 1.1 1.4h.2c.6 0 1.1-.4 1.2-1l.4-2.8 1.9-1c.6-.3 1.2-.2 1.6.3l1.8 2.2 1.4-1.1c.5-.4 1.2-.3 1.6.2.4.5.3 1.2-.2 1.6l-2.4 1.9c-.3.2-.7.3-1.1.2l-2.2-.8c-.7-.3-1.2-.9-1.5-1.6l-.7-2.1-3.2 2.6V19c0 .7-.6 1.2-1.2 1.2s-1.2-.6-1.2-1.2v-4.7c0-.5.2-1 .6-1.3l4.3-3.6.1-1.5zM17 19v1c0 .7-.6 1.2-1.2 1.2s-1.2-.6-1.2-1.2v-2.3l-1.6-2c-.4-.5-.3-1.2.2-1.6.5-.4 1.2-.3 1.6.2l1.6 2c.4.4.6.9.6 1.5z"/>
+            </svg>
+          </div>
+          <div class="logo-text">Race<span>pace</span></div>
+        </a>
+      </div>
+      
+      <div class="settings-bar">
+        <div class="unit-toggle" role="group" aria-label="단위 설정">
+          <button id="unit-km" class="unit-btn">KM</button>
+          <button id="unit-mile" class="unit-btn">MILE</button>
+        </div>
+        
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="테마 전환">
+          <svg class="sun-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor"/>
+            <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor"/>
+            <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor"/>
+            <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor"/>
+            <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="container">
+    <div class="back-bar">
+      <a href="../index.html" class="back-btn">
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        대시보드로 돌아가기
+      </a>
+    </div>
+
+    <main class="calculator-container">
+      <div class="calculator-header">
+        <div class="header-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2/v1c0 2.55 1.92 4.67 4.41 4.94C8.33 14.9 10 16.79 10 18.9V21h4v-2.1c0-2.11 1.67-4 3.59-5.96C20.08 12.67 22 10.55 22 8V7c0-1.1-.9-2-2-2zm-12 5c-1.1 0-2-.9-2-2V7h2v3zm10-3h2v1c0 1.1-.9 2-2 2V7z"/>
+          </svg>
+        </div>
+        <h2>페이스 → 완주 기록 계산</h2>
+      </div>
+
+      <form id="form-finish-time">
+        <!-- Target Pace input -->
+        <div class="form-group">
+          <label>레이스 목표 페이스</label>
+          <div class="time-input-wrapper">
+            <div class="time-box" style="grid-column: span 1.5;">
+              <input type="number" id="pace-m" class="form-input" placeholder="5" value="5" min="0" max="59" required inputmode="numeric">
+              <span>분</span>
+            </div>
+            <div class="time-box" style="grid-column: span 1.5;">
+              <input type="number" id="pace-s" class="form-input" placeholder="30" value="30" min="0" max="59" inputmode="numeric">
+              <span>초</span>
+            </div>
+          </div>
+          <div style="font-size: 0.85rem; color: var(--subtext); margin-top: 4px;">
+            1<span class="label-unit-dist">km</span>를 달리는 기준 페이스를 작성해 주세요. (단위가 MILE일 시 마일당 페이스 기준이 됩니다)
+          </div>
+          <div class="error-msg" id="pace-m-error"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-calc">기록 조회하기</button>
+      </form>
+
+      <!-- Result -->
+      <section class="result-section" id="result-section">
+        <div class="result-card" style="background-color: transparent; border-left: none; padding: 0;">
+          <div class="result-label">대표 거리별 완주 예상 시간</div>
+          
+          <div class="finish-grid">
+            <div class="finish-item">
+              <span class="finish-dist">5 km (3.11 mi)</span>
+              <span class="finish-time-val" id="res-5k">00:00</span>
+            </div>
+            <div class="finish-item">
+              <span class="finish-dist">10 km (6.21 mi)</span>
+              <span class="finish-time-val" id="res-10k">00:00</span>
+            </div>
+            <div class="finish-item">
+              <span class="finish-dist">Half (21.0975 km)</span>
+              <span class="finish-time-val" id="res-half">00:00</span>
+            </div>
+            <div class="finish-item">
+              <span class="finish-dist">Full (42.195 km)</span>
+              <span class="finish-time-val" id="res-full">00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor"/>
+            <line x1="12" y1="16" x2="12" y2="12" stroke="currentColor"/>
+            <line x1="12" y1="8" x2="12.01" y2="8" stroke="currentColor"/>
+          </svg>
+          <div>
+            <strong>알아두기:</strong> 마라톤 레이스 중반 이후 체력 소모로 인해 실제 기록은 예상보다 느려질 수 있으므로, 페이스 조절(Pacing)이 대단히 중요합니다.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>Racepace © 2026. 러너를 위한 가장 빠르고 직관적인 계산 도구.</p>
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>

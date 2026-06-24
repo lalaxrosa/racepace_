@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Racepace - 러닝 페이스 계산기</title>
+  <meta name="description" content="러너들이 평소 훈련과 마라톤 레이스에서 필요로 하는 거리, 시간, 페이스 및 트레드밀 속도를 계산해 주는 직관적인 웹 앱">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-section">
+        <a href="index.html" class="logo-link" id="logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 10.2l-.3 3.5c-.1.7.4 1.3 1.1 1.4h.2c.6 0 1.1-.4 1.2-1l.4-2.8 1.9-1c.6-.3 1.2-.2 1.6.3l1.8 2.2 1.4-1.1c.5-.4 1.2-.3 1.6.2.4.5.3 1.2-.2 1.6l-2.4 1.9c-.3.2-.7.3-1.1.2l-2.2-.8c-.7-.3-1.2-.9-1.5-1.6l-.7-2.1-3.2 2.6V19c0 .7-.6 1.2-1.2 1.2s-1.2-.6-1.2-1.2v-4.7c0-.5.2-1 .6-1.3l4.3-3.6.1-1.5zM17 19v1c0 .7-.6 1.2-1.2 1.2s-1.2-.6-1.2-1.2v-2.3l-1.6-2c-.4-.5-.3-1.2.2-1.6.5-.4 1.2-.3 1.6.2l1.6 2c.4.4.6.9.6 1.5z"/>
+            </svg>
+          </div>
+          <div class="logo-text">Race<span>pace</span></div>
+        </a>
+      </div>
+      
+      <div class="settings-bar">
+        <!-- km / mile toggle -->
+        <div class="unit-toggle" role="group" aria-label="단위 설정">
+          <button id="unit-km" class="unit-btn active">KM</button>
+          <button id="unit-mile" class="unit-btn">MILE</button>
+        </div>
+        
+        <!-- Dark Mode toggle -->
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="테마 전환">
+          <!-- Sun Icon for Dark Mode -->
+          <svg class="sun-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor"/>
+            <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor"/>
+            <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor"/>
+            <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor"/>
+            <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor"/>
+          </svg>
+          <!-- Moon Icon for Light Mode -->
+          <svg class="moon-icon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Content Container -->
+  <div class="container container-wide">
+    <div class="welcome-hero">
+      <h1>달리기에만 집중하세요, 계산은 <span>Racepace</span>가 합니다</h1>
+      <p>훈련 페이스부터 대회 스플릿까지, 가장 직관적인 러닝 페이스 계산기 모음</p>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="mileage">마일리지 쌓기</button>
+      <button class="tab-btn" data-tab="marathon">마라톤 대회</button>
+    </div>
+
+    <!-- Section 1: 마일리지 쌓기 -->
+    <div id="tab-mileage" class="tab-content active">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/>
+        </svg>
+        마일리지 쌓기 계산기
+      </div>
+      
+      <div class="calculator-grid">
+        <!-- 1-1. 페이스 계산기 -->
+        <a href="pages/pace.html" class="calc-card" id="card-pace">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M13 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.2a1.003 1.003 0 0 0 1.42 1.42l1.59-1.59c1.54 1.23 3.49 1.97 5.64 1.97 4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7zm-1-9h3c.55 0 1-.45 1-1s-.45-1-1-1h-3c-.55 0-1 .45-1 1v4c0 .55.45 1 1 1h3c.55 0 1-.45 1-1s-.45-1-1-1h-2v-2z"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>페이스 계산기</h3>
+            <p>목표 거리와 예상 소요 시간을 입력하여 달성해야 할 평균 페이스와 시속을 확인합니다.</p>
+          </div>
+        </a>
+
+        <!-- 1-2. 시간 계산기 -->
+        <a href="pages/time.html" class="calc-card" id="card-time">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor"/>
+              <polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>시간 계산기</h3>
+            <p>달릴 거리와 목표 페이스를 입력하여 완주에 걸리는 총 소요 시간을 예측합니다.</p>
+          </div>
+        </a>
+
+        <!-- 1-3. 거리 계산기 -->
+        <a href="pages/distance.html" class="calc-card" id="card-distance">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>거리 계산기</h3>
+            <p>제한된 시간과 페이스를 기반으로 해당 훈련 세션 동안 이동하게 될 총 거리를 계산합니다.</p>
+          </div>
+        </a>
+
+        <!-- 1-4. 트레드밀 변환기 -->
+        <a href="pages/treadmill.html" class="calc-card" id="card-treadmill">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 15c0-1.66-1.34-3-3-3h-2.5l-1.7-2.3c-.37-.5-1-.62-1.52-.3l-3.3 2c-.52.32-.7.98-.4 1.5.3.52.97.7 1.5.4l2.42-1.47L12 15h4c.55 0 1-.45 1-1s-.45-1-1-1h-2.8l-1.33-1.67L10.3 12H16c.55 0 1-.45 1-1s-.45-1-1-1h-5.2l-1-1.3L7.7 9.8c-.37-.5-1-.62-1.52-.3l-.8.5c-.52.32-.7.98-.4 1.5.3.52.97.7 1.5.4l.6-.37L8.7 14H3v2h16v-1zM5 18h14v2H5v-2z"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>트레드밀 변환기</h3>
+            <p>러닝머신 속도(km/h, mph)를 페이스(분/km, 분/mi)로 바꾸거나 그 반대로 자유롭게 변환합니다.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Section 2: 마라톤 -->
+    <div id="tab-marathon" class="tab-content">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10h3l-4-4-4 4h3v4h2v-4z"/>
+        </svg>
+        마라톤 대회 계산기
+      </div>
+      
+      <div class="calculator-grid">
+        <!-- 2-1. 목표 기록 → 페이스 -->
+        <a href="pages/marathon-pace.html" class="calc-card" id="card-marathon-pace">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor"/>
+              <circle cx="12" cy="12" r="6" fill="none" stroke="currentColor"/>
+              <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>목표 기록 → 페이스 계산</h3>
+            <p>마라톤 풀코스, 하프 등 대회 목표 거리와 목표 완주 기록을 입력하여 페이스 전략을 수립합니다.</p>
+          </div>
+        </a>
+
+        <!-- 2-2. 페이스 → 완주 기록 -->
+        <a href="pages/finish-time.html" class="calc-card" id="card-finish-time">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.67 4.41 4.94C8.33 14.9 10 16.79 10 18.9V21h4v-2.1c0-2.11 1.67-4 3.59-5.96C20.08 12.67 22 10.55 22 8V7c0-1.1-.9-2-2-2zm-12 5c-1.1 0-2-.9-2-2V7h2v3zm10-3h2v1c0 1.1-.9 2-2 2V7z"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>페이스 → 완주 기록 계산</h3>
+            <p>특정 타겟 페이스로 지속하여 달릴 경우, 5K, 10K, 하프, 풀코스 완주 예상 시간을 일괄 조회합니다.</p>
+          </div>
+        </a>
+
+        <!-- 2-3. 스플릿 타임 계산 -->
+        <a href="pages/split-time.html" class="calc-card" id="card-split-time">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-linecap="round"/>
+              <line x1="3" y1="12" x2="18" y2="12" stroke="currentColor" stroke-linecap="round"/>
+              <line x1="3" y1="18" x2="15" y2="18" stroke="currentColor" stroke-linecap="round"/>
+              <circle cx="18" cy="18" r="3" fill="none" stroke="currentColor"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>스플릿 타임 계산기</h3>
+            <p>목표 완주 시간을 기준으로 레이스 진행에 필요한 5km 단위 스플릿 타임 테이블을 생성합니다.</p>
+          </div>
+        </a>
+
+        <!-- 2-4. 체크포인트 계산기 -->
+        <a href="pages/checkpoint.html" class="calc-card" id="card-checkpoint">
+          <div class="card-icon">
+            <svg viewBox="0 0 24 24">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="card-info">
+            <h3>체크포인트 예상 계산기</h3>
+            <p>대회 중 현재 통과 지점의 누적 거리와 경과 시간을 토대로 최종 완주 예상 기록을 실시간 예측합니다.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Racepace © 2026. 러너를 위한 가장 빠르고 직관적인 계산 도구.</p>
+    <p style="margin-top: 4px; font-size: 0.8rem; opacity: 0.7;">모든 계산은 브라우저 내부에서 실시간으로 안전하게 처리됩니다.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+</body>
+</html>

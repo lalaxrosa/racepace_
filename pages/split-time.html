@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스플릿 타임 계산 - Racepace</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="logo-section">
+        <a href="../index.html" class="logo-link">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9L7 10.2l-.3 3.5c-.1.7.4 1.3 1.1 1.4h.2c.6 0 1.1-.4 1.2-1l.4-2.8 1.9-1c.6-.3 1.2-.2 1.6.3l1.8 2.2 1.4-1.1c.5-.4 1.2-.3 1.6.2.4.5.3 1.2-.2 1.6l-2.4 1.9c-.3.2-.7.3-1.1.2l-2.2-.8c-.7-.3-1.2-.9-1.5-1.6l-.7-2.1-3.2 2.6V19c0 .7-.6 1.2-1.2 1.2s-1.2-.6-1.2-1.2v-4.7c0-.5.2-1 .6-1.3l4.3-3.6.1-1.5zM17 19v1c0 .7-.6 1.2-1.2 1.2s-1.2-.6-1.2-1.2v-2.3l-1.6-2c-.4-.5-.3-1.2.2-1.6.5-.4 1.2-.3 1.6.2l1.6 2c.4.4.6.9.6 1.5z"/>
+            </svg>
+          </div>
+          <div class="logo-text">Race<span>pace</span></div>
+        </a>
+      </div>
+      
+      <div class="settings-bar">
+        <div class="unit-toggle" role="group" aria-label="단위 설정">
+          <button id="unit-km" class="unit-btn">KM</button>
+          <button id="unit-mile" class="unit-btn">MILE</button>
+        </div>
+        
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="테마 전환">
+          <svg class="sun-icon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor"/>
+            <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor"/>
+            <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor"/>
+            <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor"/>
+            <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="container">
+    <div class="back-bar">
+      <a href="../index.html" class="back-btn">
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        대시보드로 돌아가기
+      </a>
+    </div>
+
+    <main class="calculator-container">
+      <div class="calculator-header">
+        <div class="header-icon">
+          <svg viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-linecap="round"/>
+            <line x1="3" y1="12" x2="18" y2="12" stroke="currentColor" stroke-linecap="round"/>
+            <line x1="3" y1="18" x2="15" y2="18" stroke="currentColor" stroke-linecap="round"/>
+            <circle cx="18" cy="18" r="3" fill="none" stroke="currentColor"/>
+          </svg>
+        </div>
+        <h2>스플릿 타임 계산</h2>
+      </div>
+
+      <form id="form-split-time">
+        <!-- Presets -->
+        <div class="form-group">
+          <label>목표 대회 거리 선택</label>
+          <div class="preset-buttons">
+            <button type="button" class="preset-btn" data-dist="5k">5K</button>
+            <button type="button" class="preset-btn" data-dist="10k">10K</button>
+            <button type="button" class="preset-btn" data-dist="half">Half</button>
+            <button type="button" class="preset-btn active" data-dist="full">Full</button>
+          </div>
+        </div>
+
+        <!-- Custom Distance -->
+        <div class="form-group">
+          <label for="distance">거리 직접 입력</label>
+          <div class="input-container">
+            <input type="number" id="distance" class="form-input form-input-unit-padding" value="42.1950" step="any" min="0.0001" required inputmode="decimal">
+            <span class="input-unit label-unit-dist">km</span>
+          </div>
+          <div class="error-msg" id="distance-error"></div>
+        </div>
+
+        <!-- Goal Time input -->
+        <div class="form-group">
+          <label>목표 기록 (완주 시간)</label>
+          <div class="time-input-wrapper">
+            <div class="time-box">
+              <input type="number" id="time-h" class="form-input" placeholder="04" value="4" min="0" max="99" inputmode="numeric">
+              <span>시간</span>
+            </div>
+            <div class="time-box">
+              <input type="number" id="time-m" class="form-input" placeholder="00" value="0" min="0" max="59" inputmode="numeric">
+              <span>분</span>
+            </div>
+            <div class="time-box">
+              <input type="number" id="time-s" class="form-input" placeholder="00" value="0" min="0" max="59" inputmode="numeric">
+              <span>초</span>
+            </div>
+          </div>
+          <div class="error-msg" id="time-m-error"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="btn-calc">스플릿 테이블 생성</button>
+      </form>
+
+      <!-- Result -->
+      <section class="result-section" id="result-section">
+        <div class="result-card">
+          <div class="result-label">평균 페이스</div>
+          <div class="result-val" id="res-pace">--'--"</div>
+          
+          <div class="split-container">
+            <table class="split-table" id="split-table">
+              <thead>
+                <tr>
+                  <th>구간 (체크포인트)</th>
+                  <th>누적 시간 (통과 예상)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Table rows generated dynamically by app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor"/>
+            <line x1="12" y1="16" x2="12" y2="12" stroke="currentColor"/>
+            <line x1="12" y1="8" x2="12.01" y2="8" stroke="currentColor"/>
+          </svg>
+          <div>
+            <strong>스플릿이란?</strong> 레이스 전 구간을 균일한 이븐 페이스(Even pace)로 달렸을 때의 구간 통과 예측치입니다. 대회 전략 수립의 가이드로 활용해 보세요.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <p>Racepace © 2026. 러너를 위한 가장 빠르고 직관적인 계산 도구.</p>
+  </footer>
+
+  <script src="../js/app.js"></script>
+</body>
+</html>
